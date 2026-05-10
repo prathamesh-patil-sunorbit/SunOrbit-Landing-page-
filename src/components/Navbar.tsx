@@ -38,27 +38,17 @@ export function Navbar() {
         }`}
       >
         <nav className="mx-auto max-w-7xl px-5 md:px-8 flex items-center justify-between">
-          {/* Logo */}
-          <Link href="#home" className="group flex items-center gap-3">
-            <div className="relative h-10 w-10 md:h-12 md:w-12">
-              <div className="absolute inset-0 rounded-full bg-gold/20 blur-xl group-hover:bg-gold/40 transition-all duration-500" />
-              <Image
-                src="/sunorbit-logo.png"
-                alt="SunOrbit"
-                fill
-                className="object-contain relative z-10 drop-shadow-[0_0_12px_rgba(244,160,36,0.5)]"
-                priority
-              />
-            </div>
-            <div className="flex flex-col leading-none">
-              <span className="font-display font-bold text-lg md:text-xl tracking-wide">
-                <span className="text-gold">Sun</span>
-                <span className="text-offwhite">Orbit</span>
-              </span>
-              <span className="text-[10px] uppercase tracking-[0.3em] text-white/40 mt-0.5 hidden md:block">
-                Real Estate
-              </span>
-            </div>
+          {/* Logo (full wordmark PNG) */}
+          <Link href="#home" className="group relative flex items-center">
+            <div className="absolute -inset-3 rounded-full bg-gold/15 blur-2xl opacity-60 group-hover:opacity-100 group-hover:bg-gold/25 transition-all duration-500" />
+            <Image
+              src="/sunorbit-logo.png"
+              alt="SunOrbit"
+              width={200}
+              height={64}
+              priority
+              className="relative z-10 h-10 md:h-12 w-auto object-contain drop-shadow-[0_0_14px_rgba(244,160,36,0.45)]"
+            />
           </Link>
 
           {/* Desktop Nav */}
@@ -108,20 +98,15 @@ export function Navbar() {
               <Link
                 href="#home"
                 onClick={() => setOpen(false)}
-                className="flex items-center gap-3"
+                className="flex items-center"
               >
-                <div className="relative h-10 w-10">
-                  <Image
-                    src="/sunorbit-logo.png"
-                    alt="SunOrbit"
-                    fill
-                    className="object-contain"
-                  />
-                </div>
-                <span className="font-display font-bold text-lg">
-                  <span className="text-gold">Sun</span>
-                  <span className="text-offwhite">Orbit</span>
-                </span>
+                <Image
+                  src="/sunorbit-logo.png"
+                  alt="SunOrbit"
+                  width={180}
+                  height={56}
+                  className="h-10 w-auto object-contain drop-shadow-[0_0_12px_rgba(244,160,36,0.4)]"
+                />
               </Link>
               <button
                 onClick={() => setOpen(false)}

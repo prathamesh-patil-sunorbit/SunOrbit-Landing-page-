@@ -58,20 +58,15 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           {/* Brand */}
           <div className="md:col-span-4">
-            <a href="#home" className="group flex items-center gap-3">
-              <div className="relative h-12 w-12">
-                <div className="absolute inset-0 rounded-full bg-gold/20 blur-xl group-hover:bg-gold/40 transition-all duration-500" />
-                <Image
-                  src="/sunorbit-logo.png"
-                  alt="SunOrbit"
-                  fill
-                  className="object-contain relative z-10 drop-shadow-[0_0_12px_rgba(244,160,36,0.5)]"
-                />
-              </div>
-              <span className="font-display font-bold text-2xl tracking-wide">
-                <span className="text-gold">Sun</span>
-                <span className="text-offwhite">Orbit</span>
-              </span>
+            <a href="#home" className="group relative inline-flex items-center">
+              <div className="absolute -inset-4 rounded-full bg-gold/15 blur-2xl opacity-60 group-hover:opacity-100 transition-opacity duration-500" />
+              <Image
+                src="/sunorbit-logo.png"
+                alt="SunOrbit"
+                width={260}
+                height={84}
+                className="relative z-10 h-14 md:h-16 w-auto object-contain drop-shadow-[0_0_16px_rgba(244,160,36,0.45)]"
+              />
             </a>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-white/55">
               Building the future of real estate — one orbit at a time. Premium

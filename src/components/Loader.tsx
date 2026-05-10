@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
 
@@ -107,18 +108,23 @@ export function Loader() {
             </motion.div>
           </div>
 
-          {/* Wordmark + tagline */}
+          {/* Brand logo (full PNG at proper aspect ratio) + tagline */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="mt-12 flex flex-col items-center"
+            className="relative mt-12 flex flex-col items-center"
           >
-            <h1 className="font-display text-3xl font-bold tracking-wide md:text-4xl">
-              <span className="text-gold">Sun</span>
-              <span className="text-offwhite">Orbit</span>
-            </h1>
-            <p className="mt-2 text-[10px] uppercase tracking-[0.45em] text-white/45">
+            <div className="absolute -inset-6 rounded-full bg-gold/15 blur-2xl" />
+            <Image
+              src="/sunorbit-logo.png"
+              alt="SunOrbit"
+              width={320}
+              height={104}
+              priority
+              className="relative h-14 w-auto object-contain drop-shadow-[0_0_18px_rgba(244,160,36,0.55)] md:h-16"
+            />
+            <p className="relative mt-3 text-[10px] uppercase tracking-[0.45em] text-white/45">
               Real Estate · Reimagined
             </p>
           </motion.div>
