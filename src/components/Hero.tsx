@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
-import { ArrowRight, Play, Sparkles } from "lucide-react";
+import { ArrowRight, MessageCircle, Sparkles } from "lucide-react";
 
 const SolarScene = dynamic(
   () => import("./three/SolarScene").then((m) => m.SolarScene),
@@ -34,12 +34,9 @@ export function Hero() {
       </div>
 
       {/* Top fade for navbar legibility */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-space via-space/60 to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-space/80 via-space/30 to-transparent z-10" />
       {/* Bottom fade for transition */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-space via-space/85 to-transparent z-10" />
-      {/* Side vignettes */}
-      <div className="pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-space/60 to-transparent z-10" />
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-1/3 bg-gradient-to-l from-space/60 to-transparent z-10" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-space via-space/60 to-transparent z-10" />
 
       {/* Content */}
       <div className="relative z-20 mx-auto flex min-h-[100svh] max-w-7xl flex-col items-center justify-center px-5 text-center md:px-8">
@@ -96,14 +93,14 @@ export function Hero() {
           custom={3}
           className="mt-10 flex flex-col items-center gap-4 sm:flex-row"
         >
-          <a href="#projects" className="btn-primary">
-            Explore Projects
-            <ArrowRight className="h-4 w-4" />
+          {/* <a href="#projects" className="btn-primary group">
+            <span>Explore Projects</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1" />
           </a>
-          <a href="#contact" className="btn-ghost">
-            <Play className="h-4 w-4" />
-            Contact Us
-          </a>
+          <a href="#contact" className="btn-ghost group">
+            <MessageCircle className="h-4 w-4 transition-transform duration-500 group-hover:scale-110" />
+            <span>Contact Us</span>
+          </a> */}
         </motion.div>
 
         {/* Stats strip */}

@@ -113,19 +113,73 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Sweep wordmark */}
-        <div className="relative mt-20 overflow-hidden">
+        {/* Sweep wordmark — SVG auto-scales to container width so the
+            full word is always visible regardless of viewport size. */}
+        <div className="relative mt-20 w-full">
           <motion.div
-            initial={{ x: "-10%", opacity: 0 }}
-            whileInView={{ x: "0%", opacity: 1 }}
+            initial={{ y: 30, opacity: 0 }}
+            whileInView={{ y: 0, opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-            className="font-display text-[18vw] font-extrabold leading-none tracking-tight text-transparent"
-            style={{
-              WebkitTextStroke: "1px rgba(244,160,36,0.35)",
-            }}
+            className="w-full"
           >
-            SUNORBIT
+            <svg
+              viewBox="0 0 1200 220"
+              preserveAspectRatio="xMidYMid meet"
+              className="block w-full h-auto"
+              aria-hidden
+            >
+              <defs>
+                <linearGradient id="sweepFill" x1="0" x2="1" y1="0" y2="0">
+                  <stop offset="0%" stopColor="rgba(244,160,36,0)" />
+                  <stop offset="50%" stopColor="rgba(244,160,36,0.55)" />
+                  <stop offset="100%" stopColor="rgba(244,160,36,0)" />
+                  <animate
+                    attributeName="x1"
+                    values="-1;1"
+                    dur="6s"
+                    repeatCount="indefinite"
+                  />
+                  <animate
+                    attributeName="x2"
+                    values="0;2"
+                    dur="6s"
+                    repeatCount="indefinite"
+                  />
+                </linearGradient>
+              </defs>
+              {/* Outline stroke layer — textLength forces the word to
+                  exactly fit the available width, no matter the font. */}
+              <text
+                x="600"
+                y="170"
+                textAnchor="middle"
+                textLength="1140"
+                lengthAdjust="spacingAndGlyphs"
+                fontFamily="var(--font-syne), system-ui, sans-serif"
+                fontWeight="800"
+                fontSize="190"
+                fill="none"
+                stroke="rgba(244,160,36,0.45)"
+                strokeWidth="1.4"
+              >
+                SUNORBIT
+              </text>
+              {/* Animated gold sweep on top */}
+              <text
+                x="600"
+                y="170"
+                textAnchor="middle"
+                textLength="1140"
+                lengthAdjust="spacingAndGlyphs"
+                fontFamily="var(--font-syne), system-ui, sans-serif"
+                fontWeight="800"
+                fontSize="190"
+                fill="url(#sweepFill)"
+              >
+                SUNORBIT
+              </text>
+            </svg>
           </motion.div>
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-space-deep via-space-deep/60 to-transparent" />
         </div>

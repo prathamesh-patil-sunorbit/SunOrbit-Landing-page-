@@ -5,20 +5,25 @@ import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 /**
- * SunCore — a glowing animated sun with shader-based plasma surface and
- * a soft additive corona. This is the visual heart of the SunOrbit brand.
+ * SunCore — a glowing animated sun. The surface is computed in a fragment
+ * shader using fBm noise to suggest plasma convection, with a procedural
+ * "solar flare" mask that pulses around the equator. Surrounded by a
+ * fresnel corona and a soft outer glow. This is the visual heart of the
+ * SunOrbit brand identity.
  */
 export function SunCore() {
   const sunRef = useRef<THREE.Mesh>(null);
   const coronaRef = useRef<THREE.Mesh>(null);
   const glowRef = useRef<THREE.Mesh>(null);
+  const flareRef = useRef<THREE.Mesh>(null);
 
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uColorCore: { value: new THREE.Color("#FFD27A") },
+      uColorCore: { value: new THREE.Color("#FFE4B0") },
       uColorMid: { value: new THREE.Color("#F4A024") },
-      uColorEdge: { value: new THREE.Color("#1E3A6D") },
+      uColorEdge: { value: new THREE.Color("#C7541C") },
+      uColorDeep: { value: new THREE.Color("#1E3A6D") },
     }),
     []
   );
@@ -26,26 +31,30 @@ export function SunCore() {
   useFrame((state) => {
     const t = state.clock.getElapsedTime();
     uniforms.uTime.value = t;
+
     if (sunRef.current) {
-      sunRef.current.rotation.y = t * 0.05;
-      sunRef.current.rotation.x = Math.sin(t * 0.2) * 0.06;
+      sunRef.current.rotation.y = t * 0.07;
+      sunRef.current.rotation.x = Math.sin(t * 0.2) * 0.05;
     }
     if (coronaRef.current) {
-      coronaRef.current.rotation.z = t * 0.03;
-      const s = 1 + Math.sin(t * 1.4) * 0.02;
+      coronaRef.current.rotation.z = t * 0.04;
+      const s = 1 + Math.sin(t * 1.6) * 0.025 + Math.sin(t * 0.7) * 0.015;
       coronaRef.current.scale.setScalar(s);
     }
     if (glowRef.current) {
-      const s = 1 + Math.sin(t * 0.8) * 0.03;
+      const s = 1 + Math.sin(t * 0.8) * 0.04;
       glowRef.current.scale.setScalar(s);
+    }
+    if (flareRef.current) {
+      flareRef.current.rotation.z = -t * 0.12;
     }
   });
 
   return (
     <group>
-      {/* Outer soft glow billboard */}
+      {/* Outer soft glow */}
       <mesh ref={glowRef}>
-        <sphereGeometry args={[2.6, 32, 32]} />
+        <sphereGeometry args={[3.0, 32, 32]} />
         <shaderMaterial
           transparent
           depthWrite={false}
@@ -56,9 +65,22 @@ export function SunCore() {
         />
       </mesh>
 
+      {/* Solar flare disc (animated billboard around the sun) */}
+      <mesh ref={flareRef}>
+        <planeGeometry args={[5.5, 5.5, 1, 1]} />
+        <shaderMaterial
+          transparent
+          depthWrite={false}
+          blending={THREE.AdditiveBlending}
+          uniforms={uniforms}
+          vertexShader={flareVertex}
+          fragmentShader={flareFragment}
+        />
+      </mesh>
+
       {/* Corona */}
       <mesh ref={coronaRef}>
-        <sphereGeometry args={[1.55, 64, 64]} />
+        <sphereGeometry args={[1.6, 64, 64]} />
         <shaderMaterial
           transparent
           depthWrite={false}
@@ -72,7 +94,7 @@ export function SunCore() {
 
       {/* Sun body */}
       <mesh ref={sunRef}>
-        <sphereGeometry args={[1.2, 128, 128]} />
+        <sphereGeometry args={[1.2, 192, 192]} />
         <shaderMaterial
           uniforms={uniforms}
           vertexShader={sunVertex}
@@ -81,7 +103,8 @@ export function SunCore() {
       </mesh>
 
       {/* Central point light */}
-      <pointLight color="#F4A024" intensity={3} distance={20} />
+      <pointLight color="#F4A024" intensity={3.5} distance={24} />
+      <pointLight color="#FFD27A" intensity={1.2} distance={6} />
     </group>
   );
 }
@@ -91,14 +114,16 @@ export function SunCore() {
 const sunVertex = /* glsl */ `
   varying vec3 vNormal;
   varying vec3 vPos;
+  varying vec3 vWorldPos;
   void main() {
     vNormal = normalize(normalMatrix * normal);
     vPos = position;
+    vWorldPos = (modelMatrix * vec4(position, 1.0)).xyz;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
 
-// Simple noise (no external libs)
+// Simplex noise (Ashima)
 const noiseGLSL = /* glsl */ `
   vec3 mod289(vec3 x){return x - floor(x * (1.0/289.0)) * 289.0;}
   vec4 mod289(vec4 x){return x - floor(x * (1.0/289.0)) * 289.0;}
@@ -146,28 +171,44 @@ const noiseGLSL = /* glsl */ `
     m = m * m;
     return 42.0 * dot(m*m, vec4(dot(p0,x0), dot(p1,x1), dot(p2,x2), dot(p3,x3)));
   }
+  float fbm3(vec3 p){
+    float v = 0.0; float a = 0.5;
+    for(int i=0;i<5;i++){ v += a * snoise(p); p *= 2.03; a *= 0.5; }
+    return v;
+  }
 `;
 
 const sunFragment = /* glsl */ `
   varying vec3 vNormal;
   varying vec3 vPos;
+  varying vec3 vWorldPos;
   uniform float uTime;
   uniform vec3 uColorCore;
   uniform vec3 uColorMid;
   uniform vec3 uColorEdge;
   ${noiseGLSL}
   void main(){
-    float n = snoise(vPos * 1.7 + vec3(uTime * 0.25));
-    float n2 = snoise(vPos * 4.0 - vec3(uTime * 0.4));
-    float plasma = 0.6 + 0.4 * (n * 0.6 + n2 * 0.4);
+    // Plasma convection cells
+    vec3 q = vPos * 1.4 + vec3(uTime * 0.18);
+    float n1 = fbm3(q);
+    float n2 = fbm3(q * 3.5 - vec3(uTime * 0.35));
+    float plasma = 0.55 + 0.45 * (n1 * 0.6 + n2 * 0.4);
+
+    // Granulation — finer surface detail
+    float gran = snoise(vPos * 12.0 + vec3(uTime * 0.5)) * 0.15;
+
+    // Hot spots / sun flares
+    float spots = pow(max(0.0, snoise(vPos * 2.0 + vec3(uTime * 0.4))), 4.0);
 
     // Fresnel rim
-    vec3 viewDir = normalize(-vPos);
-    float rim = pow(1.0 - max(dot(normalize(vNormal), viewDir), 0.0), 2.5);
+    vec3 viewDir = normalize(cameraPosition - vWorldPos);
+    float rim = pow(1.0 - max(dot(normalize(vNormal), viewDir), 0.0), 2.2);
 
-    vec3 col = mix(uColorMid, uColorCore, plasma);
-    col = mix(col, uColorCore * 1.3, plasma * plasma);
-    col += rim * uColorMid * 1.2;
+    vec3 col = mix(uColorEdge, uColorMid, plasma);
+    col = mix(col, uColorCore, plasma * plasma + spots * 0.6);
+    col += gran * uColorMid;
+    col += rim * uColorMid * 1.4;
+    col += pow(rim, 4.0) * uColorCore * 1.5;
 
     gl_FragColor = vec4(col, 1.0);
   }
@@ -191,11 +232,11 @@ const coronaFragment = /* glsl */ `
   uniform vec3 uColorCore;
   ${noiseGLSL}
   void main(){
-    float n = snoise(normalize(vPos) * 3.0 + vec3(uTime * 0.3));
+    float n = fbm3(normalize(vPos) * 4.0 + vec3(uTime * 0.3));
     float intensity = pow(0.85 - abs(dot(normalize(vNormal), vec3(0.0, 0.0, 1.0))), 2.0);
-    intensity *= 0.7 + 0.3 * n;
+    intensity *= 0.65 + 0.45 * n;
     vec3 col = mix(uColorMid, uColorCore, intensity);
-    gl_FragColor = vec4(col, intensity * 0.9);
+    gl_FragColor = vec4(col, intensity * 0.95);
   }
 `;
 
@@ -213,5 +254,44 @@ const glowFragment = /* glsl */ `
   void main(){
     float intensity = pow(0.7 - abs(dot(normalize(vNormal), vec3(0.0, 0.0, 1.0))), 2.0);
     gl_FragColor = vec4(uColorMid, intensity * 0.45);
+  }
+`;
+
+// Camera-facing flare quad
+const flareVertex = /* glsl */ `
+  varying vec2 vUv;
+  void main(){
+    vUv = uv;
+    // Billboard: cancel rotation of modelView so quad always faces camera
+    vec4 mv = modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0);
+    mv.xy += position.xy;
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+
+const flareFragment = /* glsl */ `
+  varying vec2 vUv;
+  uniform float uTime;
+  uniform vec3 uColorMid;
+  uniform vec3 uColorCore;
+  ${noiseGLSL}
+  void main(){
+    vec2 c = vUv - 0.5;
+    float r = length(c);
+    float ang = atan(c.y, c.x);
+
+    // Rays — radial streaks driven by noise around the angle
+    float rays = snoise(vec3(ang * 6.0, uTime * 0.5, 0.0));
+    rays = pow(max(0.0, rays), 2.0);
+
+    // Radial falloff
+    float falloff = smoothstep(0.5, 0.06, r);
+
+    // Soft inner glow
+    float inner = smoothstep(0.3, 0.05, r);
+
+    float alpha = (rays * 0.55 + inner * 0.5) * falloff;
+    vec3 col = mix(uColorMid, uColorCore, inner);
+    gl_FragColor = vec4(col, alpha * 0.6);
   }
 `;
