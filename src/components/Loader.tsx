@@ -1,8 +1,11 @@
 "use client";
 
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useEffect, useState } from "react";
+
+const BRAND_PRIMARY = "SUNORBIT";
+const BRAND_SECONDARY = "CONSULTING";
+const BRAND_FULL = "SunOrbit Consulting";
 
 export function Loader() {
   const [done, setDone] = useState(false);
@@ -108,25 +111,134 @@ export function Loader() {
             </motion.div>
           </div>
 
-          {/* Brand logo (full PNG at proper aspect ratio) + tagline */}
+          {/* Brand wordmark — same Syne 800 SVG treatment as the Footer,
+              filled with a dark metallic-bronze gradient and animated in
+              letter-by-letter. */}
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-            className="relative mt-12 flex flex-col items-center"
+            transition={{ delay: 0.3, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="relative mt-12 flex w-full max-w-[640px] flex-col items-center px-6"
           >
-            <div className="absolute -inset-6 rounded-full bg-gold/15 blur-2xl" />
-            <Image
-              src="/sunorbit-logo.png"
-              alt="SunOrbit"
-              width={320}
-              height={104}
-              priority
-              className="relative h-14 w-auto object-contain drop-shadow-[0_0_18px_rgba(244,160,36,0.55)] md:h-16"
-            />
-            <p className="relative mt-3 text-[10px] uppercase tracking-[0.45em] text-white/45">
+            <div className="absolute -inset-10 rounded-full bg-gold/10 blur-3xl" />
+
+            <svg
+              viewBox="0 0 1200 320"
+              preserveAspectRatio="xMidYMid meet"
+              className="relative block w-full h-auto"
+              aria-label={BRAND_FULL}
+              role="img"
+            >
+              <defs>
+                {/* Dark metallic bronze fill (matches the brand wordmark). */}
+                <linearGradient id="bronzeFill" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stopColor="#2a1a08" />
+                  <stop offset="18%" stopColor="#6b4419" />
+                  <stop offset="42%" stopColor="#a87a2c" />
+                  <stop offset="55%" stopColor="#d6a13a" />
+                  <stop offset="72%" stopColor="#8a5a1f" />
+                  <stop offset="100%" stopColor="#3a230b" />
+                </linearGradient>
+                <filter id="bronzeGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="6" result="b" />
+                  <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              {/* Primary wordmark — SUNORBIT.
+                  Rendered as a single <text> with textLength +
+                  lengthAdjust="spacingAndGlyphs" so the letters get
+                  proper horizontal advance with no overlap (matches the
+                  Footer). The whole word slides + blurs in via the
+                  outer <motion.g>, while each <motion.tspan> fades in
+                  on a staggered timeline for the per-letter feel. */}
+              <motion.g
+                initial={{ y: 50, opacity: 0, filter: "blur(8px)" }}
+                animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                transition={{ delay: 0.3, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+              >
+                <text
+                  x="600"
+                  y="180"
+                  textAnchor="middle"
+                  textLength="1080"
+                  lengthAdjust="spacingAndGlyphs"
+                  fontFamily="var(--font-syne), system-ui, sans-serif"
+                  fontWeight={800}
+                  fontSize={190}
+                  fill="url(#bronzeFill)"
+                  filter="url(#bronzeGlow)"
+                >
+                  {BRAND_PRIMARY.split("").map((ch, i) => (
+                    <motion.tspan
+                      key={i}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{
+                        delay: 0.5 + i * 0.07,
+                        duration: 0.5,
+                        ease: "easeOut",
+                      }}
+                    >
+                      {ch}
+                    </motion.tspan>
+                  ))}
+                </text>
+              </motion.g>
+
+              {/* Secondary wordmark — CONSULTING, slim and letter-spaced,
+                  fades in after the primary line lands. */}
+              <motion.text
+                x="600"
+                y="265"
+                textAnchor="middle"
+                textLength="780"
+                lengthAdjust="spacingAndGlyphs"
+                fontFamily="var(--font-syne), system-ui, sans-serif"
+                fontWeight={500}
+                fontSize={48}
+                letterSpacing="14"
+                fill="rgba(244,160,36,0.78)"
+                initial={{ opacity: 0, y: 12, letterSpacing: "24" }}
+                animate={{ opacity: 1, y: 0, letterSpacing: "14" }}
+                transition={{
+                  delay: 0.45 + BRAND_PRIMARY.length * 0.07 + 0.1,
+                  duration: 0.9,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+              >
+                {BRAND_SECONDARY}
+              </motion.text>
+
+              {/* Hairline gold underline between the two lines */}
+              <motion.line
+                x1="430"
+                x2="770"
+                y1="215"
+                y2="215"
+                stroke="rgba(244,160,36,0.55)"
+                strokeWidth={1}
+                initial={{ pathLength: 0, opacity: 0 }}
+                animate={{ pathLength: 1, opacity: 1 }}
+                transition={{
+                  delay: 0.45 + BRAND_PRIMARY.length * 0.07,
+                  duration: 0.8,
+                  ease: [0.16, 1, 0.3, 1],
+                }}
+              />
+            </svg>
+
+            <motion.p
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 1.1, duration: 0.6 }}
+              className="relative mt-4 text-[10px] uppercase tracking-[0.45em] text-white/45"
+            >
               Real Estate · Reimagined
-            </p>
+            </motion.p>
           </motion.div>
 
           {/* Progress bar */}
