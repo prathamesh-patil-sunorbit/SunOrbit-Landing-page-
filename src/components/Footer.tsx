@@ -43,14 +43,14 @@ const SOCIALS = [
 
 export function Footer() {
   return (
-    <footer className="relative overflow-hidden border-t border-white/5 bg-space-deep">
+    <footer className="relative overflow-hidden border-t border-navy/10 bg-space-mid">
       {/* Decorative orbits */}
-      <div className="pointer-events-none absolute inset-x-0 -top-40 flex justify-center opacity-50">
-        <div className="orbit-ring h-[420px] w-[1200px] rounded-[100%] border-gold/15" />
-        <div className="orbit-ring h-[320px] w-[1000px] rounded-[100%] border-gold/10" />
+      <div className="pointer-events-none absolute inset-x-0 -top-40 flex justify-center opacity-100">
+        <div className="orbit-ring h-[420px] w-[1200px] rounded-[100%] border-gold/30" />
+        <div className="orbit-ring h-[320px] w-[1000px] rounded-[100%] border-gold/20" />
       </div>
       <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2">
-        <div className="h-32 w-[600px] rounded-full bg-gold/15 blur-[80px]" />
+        <div className="h-32 w-[600px] rounded-full bg-gold/30 blur-[80px]" />
       </div>
 
       {/* Big logo sweep */}
@@ -68,7 +68,7 @@ export function Footer() {
                 className="relative z-10 h-14 md:h-16 w-auto object-contain drop-shadow-[0_0_16px_rgba(244,160,36,0.45)]"
               />
             </a>
-            <p className="mt-6 max-w-xs text-sm leading-relaxed text-white/55">
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-navy/70">
               Building the future of real estate — one orbit at a time. Premium
               living, intelligent design, global vision.
             </p>
@@ -79,10 +79,10 @@ export function Footer() {
                   key={s.label}
                   href={s.href}
                   aria-label={s.label}
-                  className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] transition-all hover:border-gold/50 hover:bg-gold/10"
+                  className="group relative flex h-10 w-10 items-center justify-center rounded-full border border-navy/15 bg-space-deep/70 transition-all hover:border-gold/50 hover:bg-gold/15"
                 >
-                  <span className="absolute inset-0 rounded-full bg-gold/0 group-hover:bg-gold/15 blur-md transition-all duration-500" />
-                  <s.icon className="relative h-4 w-4 text-white/70 transition-colors group-hover:text-gold" />
+                  <span className="absolute inset-0 rounded-full bg-gold/0 group-hover:bg-gold/20 blur-md transition-all duration-500" />
+                  <s.icon className="relative h-4 w-4 text-navy/75 transition-colors group-hover:text-gold-900" />
                 </a>
               ))}
             </div>
@@ -92,7 +92,7 @@ export function Footer() {
           <div className="grid grid-cols-2 gap-8 md:col-span-8 md:grid-cols-3">
             {COLUMNS.map((col) => (
               <div key={col.title}>
-                <div className="text-[10px] uppercase tracking-[0.3em] text-gold/80">
+                <div className="text-[10px] uppercase tracking-[0.3em] text-gold-900">
                   {col.title}
                 </div>
                 <ul className="mt-5 space-y-3">
@@ -100,9 +100,9 @@ export function Footer() {
                     <li key={l.label}>
                       <a
                         href={l.href}
-                        className="group inline-flex items-center gap-2 text-sm text-white/65 transition-colors hover:text-gold"
+                        className="group inline-flex items-center gap-2 text-sm text-navy/70 transition-colors hover:text-gold-900"
                       >
-                        <span className="h-px w-3 bg-white/20 transition-all group-hover:w-5 group-hover:bg-gold" />
+                        <span className="h-px w-3 bg-navy/30 transition-all group-hover:w-5 group-hover:bg-gold" />
                         {l.label}
                       </a>
                     </li>
@@ -181,23 +181,23 @@ export function Footer() {
               </text>
             </svg>
           </motion.div>
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-space-deep via-space-deep/60 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-space-mid via-space-mid/60 to-transparent" />
         </div>
 
         {/* Bottom bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/5 py-8 text-xs text-white/45 md:flex-row">
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-navy/10 py-8 text-xs text-navy/55 md:flex-row">
           <div>
             © {new Date().getFullYear()} SunOrbit Real Estate. All rights
             reserved.
           </div>
           <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-gold transition-colors">
+            <a href="#" className="hover:text-gold-900 transition-colors">
               Privacy
             </a>
-            <a href="#" className="hover:text-gold transition-colors">
+            <a href="#" className="hover:text-gold-900 transition-colors">
               Terms
             </a>
-            <a href="#" className="hover:text-gold transition-colors">
+            <a href="#" className="hover:text-gold-900 transition-colors">
               Cookies
             </a>
           </div>

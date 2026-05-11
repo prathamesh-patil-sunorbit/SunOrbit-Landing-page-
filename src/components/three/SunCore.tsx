@@ -253,7 +253,9 @@ const glowFragment = /* glsl */ `
   uniform vec3 uColorMid;
   void main(){
     float intensity = pow(0.7 - abs(dot(normalize(vNormal), vec3(0.0, 0.0, 1.0))), 2.0);
-    gl_FragColor = vec4(uColorMid, intensity * 0.45);
+    // Stronger halo so the sun's warm glow still spreads visibly into
+    // the cream daylight sky (additive contribution is smaller on light bg).
+    gl_FragColor = vec4(uColorMid, intensity * 0.75);
   }
 `;
 
@@ -290,8 +292,10 @@ const flareFragment = /* glsl */ `
     // Soft inner glow
     float inner = smoothstep(0.3, 0.05, r);
 
-    float alpha = (rays * 0.55 + inner * 0.5) * falloff;
+    // Boost flare alpha so the radial sun-rays remain visible against
+    // the cream sky (additive output is muted on a bright background).
+    float alpha = (rays * 0.85 + inner * 0.7) * falloff;
     vec3 col = mix(uColorMid, uColorCore, inner);
-    gl_FragColor = vec4(col, alpha * 0.6);
+    gl_FragColor = vec4(col, alpha * 0.85);
   }
 `;

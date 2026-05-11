@@ -23,12 +23,27 @@ const config: Config = {
           500: "#F4A024",
           900: "#7A4F0E",
         },
+        // "space" now means SunOrbit daylight surfaces (warm ivory/champagne).
+        // Class names are kept (bg-space, bg-space-deep, bg-space-mid) so the
+        // whole site re-themes via tokens — no class renames needed.
         space: {
-          DEFAULT: "#050816",
-          deep: "#020410",
-          mid: "#0A1024",
+          DEFAULT: "#FBF5E6",
+          deep: "#FDF9EE",
+          mid: "#F4E9CB",
         },
-        offwhite: "#F8F8F8",
+        // "offwhite" now points at the deep navy ink so existing
+        // text-offwhite usages become high-contrast text on the cream bg.
+        offwhite: "#0B1A36",
+        // New explicit ink scale derived from the navy brand color for
+        // borders / secondary text on the light surface.
+        ink: {
+          DEFAULT: "#0B1A36",
+          500: "#1E3A6D",
+          400: "#3A4A6E",
+          300: "#5B6B8C",
+          200: "#94A1BC",
+          100: "#C3CEE2",
+        },
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],
@@ -53,10 +68,12 @@ const config: Config = {
         },
         "pulse-glow": {
           "0%, 100%": {
-            boxShadow: "0 0 30px rgba(244, 160, 36, 0.3), 0 0 60px rgba(244, 160, 36, 0.15)",
+            boxShadow:
+              "0 0 30px rgba(244, 160, 36, 0.5), 0 0 60px rgba(244, 160, 36, 0.3)",
           },
           "50%": {
-            boxShadow: "0 0 50px rgba(244, 160, 36, 0.6), 0 0 100px rgba(244, 160, 36, 0.3)",
+            boxShadow:
+              "0 0 50px rgba(244, 160, 36, 0.85), 0 0 110px rgba(244, 160, 36, 0.5)",
           },
         },
         shimmer: {

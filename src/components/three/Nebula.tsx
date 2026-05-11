@@ -14,9 +14,11 @@ export function Nebula() {
   const uniforms = useMemo(
     () => ({
       uTime: { value: 0 },
-      uColorA: { value: new THREE.Color("#1E3A6D") },
+      // Daylight atmosphere — warm haze (gold-tinted) with cool navy shadow
+      // pockets and a cream base. Reads as soft cloud-light, not deep space.
+      uColorA: { value: new THREE.Color("#FFD27A") },
       uColorB: { value: new THREE.Color("#F4A024") },
-      uColorC: { value: new THREE.Color("#050816") },
+      uColorC: { value: new THREE.Color("#FBF5E6") },
     }),
     []
   );
@@ -98,10 +100,10 @@ const fragment = /* glsl */ `
     float distFromCenter = pow(1.0 - abs(dir.z), 1.5);
 
     vec3 col = mix(uColorC, uColorA, density);
-    col = mix(col, uColorB, smoothstep(0.7, 1.0, n2) * 0.35);
+    col = mix(col, uColorB, smoothstep(0.7, 1.0, n2) * 0.45);
 
-    // Fade edges + center band so nebula appears mostly toward periphery
-    float alpha = density * 0.55 * (0.5 + 0.5 * distFromCenter);
+    // Softer alpha since we're now painting warm haze over a light sky
+    float alpha = density * 0.42 * (0.45 + 0.55 * distFromCenter);
 
     gl_FragColor = vec4(col, alpha);
   }

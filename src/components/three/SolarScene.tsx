@@ -89,13 +89,13 @@ export function SolarScene({ className, intensity = "full" }: SolarSceneProps) {
           toneMappingExposure: 1.05,
         }}
       >
-        <color attach="background" args={["#050816"]} />
-        <fog attach="fog" args={["#050816", 14, 38]} />
+        <color attach="background" args={["#FBF5E6"]} />
+        <fog attach="fog" args={["#FDF9EE", 14, 38]} />
 
         <Suspense fallback={null}>
-          <ambientLight intensity={0.18} color="#1E3A6D" />
-          <pointLight position={[10, 10, 10]} intensity={0.4} color="#F4A024" />
-          <pointLight position={[-10, -10, 5]} intensity={0.3} color="#1E3A6D" />
+          <ambientLight intensity={0.65} color="#FFF6E0" />
+          <pointLight position={[10, 10, 10]} intensity={0.7} color="#F4A024" />
+          <pointLight position={[-10, -10, 5]} intensity={0.35} color="#1E3A6D" />
 
           {/* Background layers */}
           <Nebula />
@@ -135,13 +135,14 @@ export function SolarScene({ className, intensity = "full" }: SolarSceneProps) {
 
           <EffectComposer multisampling={4}>
             <Bloom
-              intensity={isFull ? 0.75 : 0.55}
+              intensity={isFull ? 0.55 : 0.4}
               kernelSize={KernelSize.LARGE}
-              luminanceThreshold={0.32}
-              luminanceSmoothing={0.5}
+              luminanceThreshold={0.55}
+              luminanceSmoothing={0.6}
               mipmapBlur
             />
-            <Vignette eskil={false} offset={0.25} darkness={0.7} />
+            {/* Softer warm vignette so the cream sky doesn't get darkened */}
+            <Vignette eskil={false} offset={0.35} darkness={0.25} />
           </EffectComposer>
         </Suspense>
       </Canvas>

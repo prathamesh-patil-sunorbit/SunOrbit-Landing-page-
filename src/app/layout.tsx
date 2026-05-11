@@ -52,7 +52,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${syne.variable}`}>
-      <body className="bg-space text-offwhite antialiased">{children}</body>
+      <body className="bg-space-deep text-navy-900 antialiased">{children}</body>
     </html>
   );
 }

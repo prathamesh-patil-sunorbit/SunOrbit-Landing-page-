@@ -39,14 +39,14 @@ export function About() {
       ref={ref}
       className="relative overflow-hidden py-28 md:py-40"
     >
-      {/* Decorative orbits */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-60">
-        <div className="orbit-ring h-[140%] w-[140%] animate-spin-slow border-gold/10" />
-        <div className="orbit-ring h-[110%] w-[110%] animate-spin-reverse border-navy/30" />
-        <div className="orbit-ring h-[80%] w-[80%] animate-spin-slow border-gold/5" />
+      {/* Decorative orbits — beefed up for visibility on cream */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-100">
+        <div className="orbit-ring h-[140%] w-[140%] animate-spin-slow border-gold/30" />
+        <div className="orbit-ring h-[110%] w-[110%] animate-spin-reverse border-navy/25" />
+        <div className="orbit-ring h-[80%] w-[80%] animate-spin-slow border-gold/20" />
       </div>
       <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <div className="h-[420px] w-[420px] rounded-full bg-gradient-radial from-gold/15 via-navy/5 to-transparent blur-3xl" />
+        <div className="h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(244,160,36,0.30)_0%,rgba(244,160,36,0.10)_45%,transparent_75%)] blur-3xl" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-5 md:px-8">
@@ -54,16 +54,16 @@ export function About() {
           {/* Left — heading */}
           <motion.div style={{ y: yLeft }}>
             <span className="section-eyebrow">About SunOrbit</span>
-            <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+            <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight text-navy-900 md:text-6xl">
               A new <span className="text-gradient-gold">orbit</span> for
               <br />
               luxury real estate.
             </h2>
-            <p className="mt-7 max-w-xl text-base leading-relaxed text-white/65 md:text-lg">
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-navy/70 md:text-lg">
               We design, build and operate the next generation of intelligent
               spaces. Every SunOrbit development is conceived as a system —
               each tower, residence and amenity orbiting a single core idea:{" "}
-              <span className="text-offwhite">elevated human experience</span>.
+              <span className="text-navy-900 font-medium">elevated human experience</span>.
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-6">
@@ -71,25 +71,25 @@ export function About() {
                 <div className="font-display text-3xl font-bold text-gradient-gold">
                   12+
                 </div>
-                <div className="mt-1 text-xs uppercase tracking-[0.25em] text-white/45">
+                <div className="mt-1 text-xs uppercase tracking-[0.25em] text-navy/55">
                   Years of Vision
                 </div>
               </div>
-              <div className="h-10 w-px bg-white/10" />
+              <div className="h-10 w-px bg-navy/15" />
               <div>
                 <div className="font-display text-3xl font-bold text-gradient-gold">
                   98%
                 </div>
-                <div className="mt-1 text-xs uppercase tracking-[0.25em] text-white/45">
+                <div className="mt-1 text-xs uppercase tracking-[0.25em] text-navy/55">
                   Client Retention
                 </div>
               </div>
-              <div className="h-10 w-px bg-white/10" />
+              <div className="h-10 w-px bg-navy/15" />
               <div>
                 <div className="font-display text-3xl font-bold text-gradient-gold">
                   24/7
                 </div>
-                <div className="mt-1 text-xs uppercase tracking-[0.25em] text-white/45">
+                <div className="mt-1 text-xs uppercase tracking-[0.25em] text-navy/55">
                   Concierge AI
                 </div>
               </div>
@@ -124,15 +124,15 @@ export function About() {
                 }}
               >
                 <div className="flex items-start gap-5">
-                  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold/20 to-navy/30 ring-1 ring-gold/30">
-                    <f.icon className="h-6 w-6 text-gold" />
-                    <div className="absolute inset-0 rounded-2xl bg-gold/0 group-hover:bg-gold/10 transition-colors duration-500" />
+                  <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-gold/30 to-navy/15 ring-1 ring-gold/40">
+                    <f.icon className="h-6 w-6 text-gold-900" />
+                    <div className="absolute inset-0 rounded-2xl bg-gold/0 group-hover:bg-gold/15 transition-colors duration-500" />
                   </div>
                   <div>
-                    <h3 className="font-display text-xl font-semibold text-offwhite md:text-2xl">
+                    <h3 className="font-display text-xl font-semibold text-navy-900 md:text-2xl">
                       {f.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-white/60 md:text-base">
+                    <p className="mt-2 text-sm leading-relaxed text-navy/65 md:text-base">
                       {f.desc}
                     </p>
                   </div>

@@ -28,12 +28,13 @@ export function Particles({
     const colors = new Float32Array(count * 3);
     const sizes = new Float32Array(count);
 
+    // Daylight palette — deep gold, bronze, and navy ink so motes read
+    // as warm floating dust against the cream sky (not additive whites).
     const baseColor = new THREE.Color(color);
     const altColor = new THREE.Color("#1E3A6D");
-    const whiteColor = new THREE.Color("#F8F8F8");
+    const deepColor = new THREE.Color("#7A4F0E");
 
     for (let i = 0; i < count; i++) {
-      // Spherical distribution biased to a shell
       const r = radius * (0.4 + Math.random() * 0.7);
       const theta = Math.random() * Math.PI * 2;
       const phi = Math.acos(2 * Math.random() - 1);
@@ -42,11 +43,10 @@ export function Particles({
       positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
       positions[i * 3 + 2] = r * Math.cos(phi);
 
-      // Color blend
       const mix = Math.random();
       let c: THREE.Color;
       if (mix < 0.55) c = baseColor.clone();
-      else if (mix < 0.85) c = whiteColor.clone();
+      else if (mix < 0.85) c = deepColor.clone();
       else c = altColor.clone();
 
       colors[i * 3] = c.r;
@@ -86,9 +86,9 @@ export function Particles({
         sizeAttenuation
         vertexColors
         transparent
-        opacity={0.9}
+        opacity={0.55}
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={THREE.NormalBlending}
       />
     </points>
   );

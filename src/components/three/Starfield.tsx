@@ -23,12 +23,14 @@ export function Starfield({ count = 4500, radius = 60 }: StarfieldProps) {
     const sizes = new Float32Array(count);
     const seeds = new Float32Array(count);
 
+    // Daytime palette — warm bronze + deep navy specks so they read as
+    // floating dust motes against the cream sky (not additive white stars).
     const palette = [
-      new THREE.Color("#FFFFFF"),
-      new THREE.Color("#F8F1DC"),
-      new THREE.Color("#FFD27A"),
-      new THREE.Color("#9FB8FF"),
-      new THREE.Color("#FFE9C2"),
+      new THREE.Color("#7A4F0E"),
+      new THREE.Color("#B8770F"),
+      new THREE.Color("#1E3A6D"),
+      new THREE.Color("#C7541C"),
+      new THREE.Color("#0B1A36"),
     ];
 
     for (let i = 0; i < count; i++) {
@@ -99,7 +101,7 @@ export function Starfield({ count = 4500, radius = 60 }: StarfieldProps) {
         uniforms={uniforms}
         transparent
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={THREE.NormalBlending}
         vertexShader={vertex}
         fragmentShader={fragment}
         vertexColors
@@ -134,10 +136,10 @@ const fragment = /* glsl */ `
     vec2 uv = gl_PointCoord - vec2(0.5);
     float dist = length(uv);
     float core = smoothstep(0.5, 0.0, dist);
-    float halo = smoothstep(0.5, 0.15, dist) * 0.35;
-    float alpha = core + halo;
+    // Normal blending on a light sky — modulate alpha (not just color)
+    // so motes twinkle in and out instead of being permanent dark dots.
+    float alpha = core * (0.18 + 0.55 * vTwinkle);
     if (alpha < 0.01) discard;
-    vec3 col = vColor * (0.7 + 0.6 * vTwinkle);
-    gl_FragColor = vec4(col, alpha);
+    gl_FragColor = vec4(vColor, alpha);
   }
 `;

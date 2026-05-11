@@ -37,19 +37,19 @@ export function Loader() {
           transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
           className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-space-deep overflow-hidden"
         >
-          {/* Background ambient glow */}
+          {/* Background ambient glow — warm halo on cream */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-            <div className="h-[420px] w-[420px] rounded-full bg-gold/15 blur-[100px]" />
+            <div className="h-[420px] w-[420px] rounded-full bg-[radial-gradient(circle,rgba(244,160,36,0.45)_0%,rgba(244,160,36,0.18)_40%,transparent_75%)] blur-[100px]" />
           </div>
           <div className="grain" />
 
           {/* Orbital loader */}
           <div className="relative h-56 w-56">
-            {/* Orbit rings with traveling satellites */}
+            {/* Orbit rings with traveling satellites — adjusted for cream bg */}
             {[
-              { size: 100, dur: 4.5, color: "rgba(244,160,36,0.45)", dot: 8 },
-              { size: 78, dur: 3.2, color: "rgba(248,248,248,0.35)", dot: 6 },
-              { size: 56, dur: 2.4, color: "rgba(30,58,109,0.6)", dot: 5 },
+              { size: 100, dur: 4.5, color: "rgba(244,160,36,0.70)", dot: 8 },
+              { size: 78, dur: 3.2, color: "rgba(30,58,109,0.45)", dot: 6 },
+              { size: 56, dur: 2.4, color: "rgba(30,58,109,0.70)", dot: 5 },
             ].map((o, i) => (
               <motion.div
                 key={i}
@@ -120,7 +120,7 @@ export function Loader() {
             transition={{ delay: 0.3, duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
             className="relative mt-12 flex w-full max-w-[640px] flex-col items-center px-6"
           >
-            <div className="absolute -inset-10 rounded-full bg-gold/10 blur-3xl" />
+            <div className="absolute -inset-10 rounded-full bg-gold/25 blur-3xl" />
 
             <svg
               viewBox="0 0 1200 320"
@@ -235,7 +235,7 @@ export function Loader() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.1, duration: 0.6 }}
-              className="relative mt-4 text-[10px] uppercase tracking-[0.45em] text-white/45"
+              className="relative mt-4 text-[10px] uppercase tracking-[0.45em] text-navy/55"
             >
               Real Estate · Reimagined
             </motion.p>
@@ -248,7 +248,7 @@ export function Loader() {
             transition={{ delay: 0.6, duration: 0.6 }}
             className="absolute bottom-16 flex flex-col items-center gap-3"
           >
-            <div className="relative h-[2px] w-56 overflow-hidden rounded-full bg-white/10">
+            <div className="relative h-[2px] w-56 overflow-hidden rounded-full bg-navy/15">
               <motion.div
                 className="absolute left-0 top-0 h-full bg-gradient-to-r from-gold via-[#FFD27A] to-gold"
                 style={{
@@ -258,9 +258,9 @@ export function Loader() {
                 transition={{ duration: 0.05, ease: "linear" }}
               />
             </div>
-            <div className="flex w-56 items-center justify-between text-[10px] uppercase tracking-[0.4em] text-white/45">
+            <div className="flex w-56 items-center justify-between text-[10px] uppercase tracking-[0.4em] text-navy/55">
               <span>Initialising orbit</span>
-              <span className="text-gold/80">{pct}%</span>
+              <span className="text-gold-900">{pct}%</span>
             </div>
           </motion.div>
         </motion.div>

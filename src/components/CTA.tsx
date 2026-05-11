@@ -12,29 +12,29 @@ export function CTA() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-          className="relative overflow-hidden rounded-[32px] border border-gold/20 bg-gradient-to-br from-navy/50 via-space to-space p-10 md:p-20"
+          className="relative overflow-hidden rounded-[32px] border border-gold/35 bg-gradient-to-br from-gold/10 via-space-mid to-space-deep p-10 shadow-[0_30px_80px_-30px_rgba(244,160,36,0.35)] md:p-20"
         >
           {/* Animated orbits in background */}
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-70">
-            <div className="orbit-ring h-[120%] w-[120%] animate-spin-slow border-gold/15" />
-            <div className="orbit-ring h-[90%] w-[90%] animate-spin-reverse border-gold/10" />
-            <div className="orbit-ring h-[60%] w-[60%] animate-spin-slow border-navy/40" />
+          <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-100">
+            <div className="orbit-ring h-[120%] w-[120%] animate-spin-slow border-gold/35" />
+            <div className="orbit-ring h-[90%] w-[90%] animate-spin-reverse border-gold/25" />
+            <div className="orbit-ring h-[60%] w-[60%] animate-spin-slow border-navy/30" />
           </div>
 
           {/* Glowing core */}
           <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-            <div className="h-72 w-72 rounded-full bg-gold/20 blur-[100px]" />
+            <div className="h-72 w-72 rounded-full bg-gold/35 blur-[100px]" />
           </div>
 
           <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
               <span className="section-eyebrow">Get in touch</span>
-              <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight md:text-6xl">
+              <h2 className="mt-5 font-display text-4xl font-bold leading-[1.05] tracking-tight text-navy-900 md:text-6xl">
                 Let’s engineer your
                 <br />
                 <span className="text-gradient-gold">next landmark.</span>
               </h2>
-              <p className="mt-6 max-w-xl text-base text-white/65 md:text-lg">
+              <p className="mt-6 max-w-xl text-base text-navy/70 md:text-lg">
                 Whether you’re developing a single residence or a city-scale
                 masterplan, our orbit team is ready to translate vision into a
                 living, intelligent reality.
@@ -72,17 +72,17 @@ export function CTA() {
                 <a
                   key={c.label}
                   href={c.href}
-                  className="group flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] p-5 backdrop-blur-md transition-all hover:border-gold/40 hover:bg-gold/5"
+                  className="group flex items-center justify-between rounded-2xl border border-navy/12 bg-space-deep/70 p-5 backdrop-blur-md transition-all hover:border-gold/50 hover:bg-gold/10"
                 >
                   <div>
-                    <div className="text-[10px] uppercase tracking-[0.3em] text-gold/80">
+                    <div className="text-[10px] uppercase tracking-[0.3em] text-gold-900">
                       {c.label}
                     </div>
-                    <div className="mt-1 font-display text-lg text-offwhite md:text-xl">
+                    <div className="mt-1 font-display text-lg text-navy-900 md:text-xl">
                       {c.value}
                     </div>
                   </div>
-                  <ArrowRight className="h-5 w-5 text-white/30 transition-all group-hover:text-gold group-hover:translate-x-1" />
+                  <ArrowRight className="h-5 w-5 text-navy/45 transition-all group-hover:text-gold-900 group-hover:translate-x-1" />
                 </a>
               ))}
             </div>

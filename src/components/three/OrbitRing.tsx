@@ -62,32 +62,33 @@ export function OrbitRing({
   return (
     <group rotation={[tilt, yaw, 0]}>
       <group ref={groupRef}>
-        {/* Main glowing ring */}
+        {/* Main ring — normal blending so gold/navy reads rich on cream */}
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[radius, thickness, 16, 256]} />
           <meshBasicMaterial
             color={colorObj}
             transparent
-            opacity={0.5}
-            blending={THREE.AdditiveBlending}
+            opacity={0.85}
+            blending={THREE.NormalBlending}
             depthWrite={false}
             toneMapped={false}
           />
         </mesh>
 
-        {/* Faint inner halo ring */}
+        {/* Soft halo ring — slightly wider, low alpha, additive for a
+            subtle warm bloom around the main ring */}
         <mesh rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[radius, thickness * 4, 16, 256]} />
           <meshBasicMaterial
             color={colorObj}
             transparent
-            opacity={0.05}
-            blending={THREE.AdditiveBlending}
+            opacity={0.18}
+            blending={THREE.NormalBlending}
             depthWrite={false}
           />
         </mesh>
 
-        {/* Small clean satellite dot */}
+        {/* Satellite dot — solid, with a small additive halo behind it */}
         <mesh ref={satelliteRef}>
           <sphereGeometry args={[satelliteSize, 24, 24]} />
           <meshBasicMaterial color={satColorObj} toneMapped={false} />

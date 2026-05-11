@@ -33,7 +33,7 @@ export function Navbar() {
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
-            ? "py-3 backdrop-blur-2xl bg-space/60 border-b border-white/5"
+            ? "py-3 backdrop-blur-2xl bg-space-deep/80 border-b border-navy/10 shadow-[0_6px_24px_-12px_rgba(30,58,109,0.18)]"
             : "py-5 bg-transparent"
         }`}
       >
@@ -57,10 +57,10 @@ export function Navbar() {
               <li key={item.href}>
                 <a
                   href={item.href}
-                  className="relative px-4 py-2 text-sm text-white/75 hover:text-gold transition-colors duration-300 rounded-full group"
+                  className="relative px-4 py-2 text-sm text-navy/80 hover:text-gold-900 transition-colors duration-300 rounded-full group"
                 >
                   <span className="relative z-10">{item.label}</span>
-                  <span className="absolute inset-0 rounded-full bg-gold/0 group-hover:bg-gold/10 transition-colors duration-300" />
+                  <span className="absolute inset-0 rounded-full bg-gold/0 group-hover:bg-gold/15 transition-colors duration-300" />
                 </a>
               </li>
             ))}
@@ -77,7 +77,7 @@ export function Navbar() {
           {/* Mobile menu button */}
           <button
             onClick={() => setOpen(true)}
-            className="md:hidden p-2 text-offwhite"
+            className="md:hidden p-2 text-navy"
             aria-label="Open menu"
           >
             <Menu className="h-6 w-6" />
@@ -94,7 +94,7 @@ export function Navbar() {
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[60] md:hidden bg-space-deep/95 backdrop-blur-2xl"
           >
-            <div className="flex items-center justify-between px-5 py-5 border-b border-white/5">
+            <div className="flex items-center justify-between px-5 py-5 border-b border-navy/10">
               <Link
                 href="#home"
                 onClick={() => setOpen(false)}
@@ -113,7 +113,7 @@ export function Navbar() {
                 className="p-2"
                 aria-label="Close menu"
               >
-                <X className="h-6 w-6 text-offwhite" />
+                <X className="h-6 w-6 text-navy" />
               </button>
             </div>
 
@@ -128,7 +128,7 @@ export function Navbar() {
                   <a
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="block py-4 px-4 rounded-2xl text-2xl font-display text-offwhite hover:text-gold hover:bg-white/5 transition-colors"
+                    className="block py-4 px-4 rounded-2xl text-2xl font-display text-navy hover:text-gold-900 hover:bg-navy/[0.04] transition-colors"
                   >
                     {item.label}
                   </a>

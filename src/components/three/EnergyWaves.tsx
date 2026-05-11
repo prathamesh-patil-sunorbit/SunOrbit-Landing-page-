@@ -85,13 +85,14 @@ export function EnergyWaves({
       args={[undefined, undefined, count]}
       frustumCulled={false}
     >
-      {/* Thin glowing ring */}
+      {/* Thin gold ring — normal blending so the shockwave stays saturated
+          against the cream sky (additive would clamp to white). */}
       <ringGeometry args={[0.985, 1.0, 128]} />
       <meshBasicMaterial
         color="#F4A024"
         transparent
         depthWrite={false}
-        blending={THREE.AdditiveBlending}
+        blending={THREE.NormalBlending}
         side={THREE.DoubleSide}
         toneMapped={false}
       />
